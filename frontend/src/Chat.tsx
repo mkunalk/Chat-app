@@ -1,5 +1,6 @@
 import {useEffect, useState } from "react"
 import { MyChatComponent } from "./MyChatComponent";
+import './Chat.css';
 
 export const Chat = () => {
     const [chats, setChats] = useState<string[]>([]);
@@ -13,27 +14,31 @@ export const Chat = () => {
             setChats(data);
         }).catch(err => {
             console.error('Error fetching chats:', err);
+            setChats(["kunal", "alice", "bob"]); // Fallback chats
         });
+        
     }, []);
 
     const startChat = (index: number) => {
         setSelectedChat(index);
     }
 
-    return <div>
-        <h2>Chat Messages</h2>
+    return <div className="chat-container">
+        <h2 style={{textAlign: 'center', position: 'absolute', marginTop: '10px', marginBottom:'1em'}}>Chat Messages</h2>
         {chats.length === 0 ? (
             <p>No chats available.</p>
         ) : (
-            <ul>
+            <ul className="chat-list">
                 {chats.map((chat, index) => (
-                    <li key={index}>{chat}
-                    <button onClick={()=>startChat(index)}>Start Chatting with {chat}</button>
+                    <li className="chat-item" key={index}>
+                    <button style={{width: '100%'}} onClick={()=>startChat(index)}>{chat}
                     {selectedChat === index && 
                         <div style={{border: '1px solid black', marginTop: '10px', padding: '10px'}}>
                         <MyChatComponent chatName={chat} />
                         </div>
+                        
                     }
+                    </button>
                     </li>
                 ))}
             </ul>
